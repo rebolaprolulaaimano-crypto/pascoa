@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Loja de Páscoa</title>
+<style>
+body{
+font-family: Arial, Helvetica, sans-serif;
+background:#F5DEB3;
+margin:0;
+text-align:center;
+}
+
+header{
+padding:20px;
+}
+
+h1{
+font-size:40px;
+animation: mover 3s infinite alternate ease-in-out;
+}
+
+@keyframes mover{
+0%{transform:translateX(-30px)}
+100%{transform:translateX(30px)}
+}
+
+nav button{
+padding:10px 20px;
+margin:5px;
+cursor:pointer;
+border:none;
+border-radius:6px;
+background:#8B4513;
+color:white;
+font-weight:bold;
+}
+
+.page{display:none;padding:20px}
+.active{display:block}
+
+.historia{
+max-width:900px;
+margin:auto;
+line-height:1.6;
+font-size:18px;
+}
+
+.historia img{
+margin-top:20px;
+width:350px;
+border-radius:12px;
+}
+
+.produtos{
+display:flex;
+justify-content:center;
+gap:25px;
+flex-wrap:wrap;
+max-width:1200px;
+margin:auto;
+}
+
+.card{
+background:white;
+padding:15px;
+border-radius:10px;
+width:180px;
+box-shadow:0 3px 10px rgba(0,0,0,0.2);
+}
+
+.card img{
+width:150px;
+height:150px;
+object-fit:cover;
+border-radius:8px;
+}
+
+.card button{
+margin-top:8px;
+padding:8px 12px;
+border:none;
+border-radius:6px;
+background:#8B4513;
+color:white;
+cursor:pointer;
+}
+
+#lista{
+max-width:500px;
+margin:auto;
+text-align:left;
+font-size:18px;
+}
+
+input{
+padding:10px;
+width:250px;
+border-radius:6px;
+border:1px solid #999;
+}
+
+</style>
+</head>
+<body>
+
+<header>
+<h1>🐰 Loja Especial de Ovos de Páscoa 🥚</h1>
+<nav>
+<button onclick="mostrar('p1')">História</button>
+<button onclick="mostrar('p2')">Produtos</button>
+<button onclick="mostrar('p3')">Carrinho</button>
+<button onclick="mostrar('p4')">Pagamento</button>
+</nav>
+</header>
+
+<!-- PAGINA 1 -->
+<div id="p1" class="page active">
+<h2>História da Páscoa</h2>
+
+<div class="historia">
+<p>
+A Páscoa é uma das datas comemorativas mais importantes do mundo e possui
+significados religiosos e culturais muito fortes. Para os cristãos, a Páscoa
+celebra a ressurreição de Jesus Cristo, que segundo a tradição bíblica
+aconteceu três dias após sua crucificação. Esse momento representa esperança,
+renovação e a vitória da vida sobre a morte.
+</p>
+
+<p>
+Antes mesmo do cristianismo, povos antigos já comemoravam festivais durante a
+chegada da primavera no hemisfério norte. Essas festas celebravam o renascimento
+da natureza após o inverno. Por isso muitos símbolos de fertilidade e renovação
+começaram a fazer parte dessas celebrações, como o coelho e os ovos.
+</p>
+
+<p>
+O ovo se tornou um dos maiores símbolos da Páscoa porque representa o
+nascimento e o início de uma nova vida. Durante muitos séculos, as pessoas
+costumavam presentear amigos e familiares com ovos decorados à mão. Esses ovos
+podiam ser pintados, coloridos ou até feitos de madeira e cerâmica.
+</p>
+
+<p>
+Com o passar do tempo, especialmente na Europa durante o século XIX, surgiu a
+tradição de produzir ovos feitos de chocolate. Essa ideia rapidamente se
+popularizou e se espalhou pelo mundo. Hoje em dia, os ovos de chocolate são um
+dos produtos mais tradicionais da Páscoa e fazem muito sucesso entre crianças e
+adultos.
+</p>
+
+<p>
+Além dos ovos de chocolate, outra figura muito famosa dessa época é o Coelho da
+Páscoa. Ele simboliza fertilidade e abundância, pois os coelhos se reproduzem
+rapidamente. Na tradição popular, o coelho é responsável por trazer ovos e
+escondê-los para que as crianças encontrem durante brincadeiras e celebrações.
+</p>
+
+<p>
+Hoje a Páscoa mistura tradições religiosas, culturais e comerciais. Muitas
+famílias celebram com reuniões, almoços especiais e troca de ovos de chocolate.
+Independentemente da forma de comemoração, a Páscoa continua sendo um momento
+que simboliza alegria, renovação, união familiar e esperança.
+</p>
+
+<img src="https://upload.wikimedia.org/wikipedia/commons/3/3a/Easter_eggs.jpg">
+</div>
+</div>
+
+<!-- PAGINA 2 -->
+<div id="p2" class="page">
+<h2>Ovos de Páscoa</h2>
+<div class="produtos" id="produtos"></div>
+</div>
+
+<!-- PAGINA 3 -->
+<div id="p3" class="page">
+<h2>Carrinho de Compras</h2>
+<ul id="lista"></ul>
+<h3>Total: R$ <span id="total">0</span></h3>
+</div>
+
+<!-- PAGINA 4 -->
+<div id="p4" class="page">
+<h2>Pagamento</h2>
+<p>Preencha os dados para finalizar a compra</p>
+
+<input placeholder="Nome"><br><br>
+<input placeholder="Número do cartão"><br><br>
+<input placeholder="Validade"><br><br>
+<input placeholder="CVV"><br><br>
+
+<br>
+<button onclick="alert('Pagamento realizado com sucesso!')">Finalizar Pagamento</button>
+</div>
+
+<script>
+let produtos=[
+{nome:"Ovo Tradicional",preco:30},
+{nome:"Ovo Chocolate",preco:35},
+{nome:"Ovo Recheado",preco:40},
+{nome:"Ovo Trufado",preco:42},
+{nome:"Ovo Brigadeiro",preco:45},
+{nome:"Ovo Kinder",preco:50},
+{nome:"Ovo Branco",preco:38},
+{nome:"Ovo Crocante",preco:44},
+{nome:"Ovo Avelã",preco:55},
+{nome:"Ovo Nutella",preco:65},
+{nome:"Ovo Premium",preco:70},
+{nome:"Ovo Gigante",preco:90},
+{nome:"Ovo Morango",preco:48},
+{nome:"Ovo Caramelo",preco:52},
+{nome:"Ovo Doce de Leite",preco:60},
+{nome:"Ovo Oreo",preco:58},
+{nome:"Ovo KitKat",preco:62},
+{nome:"Ovo M&M",preco:64},
+{nome:"Ovo Ferrero",preco:95},
+{nome:"Ovo Especial",preco:80},
+{nome:"Ovo Gourmet",preco:75},
+{nome:"Ovo Crocante Mix",preco:54},
+{nome:"Ovo Chocolate 70%",preco:66},
+{nome:"Ovo Chocolate ao Leite",preco:46},
+{nome:"Ovo Chocolate Branco",preco:47},
+{nome:"Ovo Pistache",preco:78},
+{nome:"Ovo Cookies",preco:57},
+{nome:"Ovo Amendoim",preco:49},
+{nome:"Ovo Deluxe",preco:88},
+{nome:"Ovo Surpresa",preco:59}
+]
+
+let area=document.getElementById("produtos")
+
+produtos.forEach((p,i)=>{
+let card=document.createElement("div")
+card.className="card"
+card.innerHTML=`
+<img src="https://upload.wikimedia.org/wikipedia/commons/0/0b/Chocolate_Easter_egg.jpg">
+<h3>${p.nome}</h3>
+<p>R$ ${p.preco}</p>
+<button onclick="add('${p.nome}',${p.preco})">Adicionar</button>
+`
+area.appendChild(card)
+})
+
+let total=0
+let lista=document.getElementById("lista")
+
+function mostrar(id){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'))
+document.getElementById(id).classList.add('active')
+}
+
+function add(nome,preco){
+let item=document.createElement('li')
+item.textContent=nome+" - R$ "+preco
+lista.appendChild(item)
+
+total+=preco
+
+document.getElementById('total').textContent=total
+}
+</script>
+
+</body>
+</html>
